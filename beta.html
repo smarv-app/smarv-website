@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re in | Smarv</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --text:#1d1d1f; --muted:#5c5c62; --line:#dedee3; --soft:#f5f5f7; --link:#0a58b5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161618; --text:#f0f0f2; --muted:#aaaab2; --line:#38383d; --soft:#222226; --link:#84b8ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 20px 72px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .brand { font-weight:700; font-size:20px; }
+  nav { display:flex; gap:4px; }
+  nav a { padding:8px 14px; border-radius:8px; color:var(--text); text-decoration:none; }
+  nav a[aria-current="true"] { background:var(--soft); font-weight:600; }
+  main { padding:72px 0 48px; }
+  h1 { font-size:34px; line-height:1.35; margin:0 0 8px; }
+  .foot { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:15px; }
+  p { margin:0 0 12px; }
+  a { color:var(--link); }
+  a:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  article[lang="ar"] { line-height:1.85; }
+  article + article { margin-top:56px; }
+  .js article { display:none; margin-top:0; }
+  .js article.on { display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand" lang="en" dir="ltr">Smarv</span>
+    <nav aria-label="Language / اللغة">
+      <a href="?lang=en" lang="en" data-lang="en">English</a>
+      <a href="?lang=ar" lang="ar" data-lang="ar">العربية</a>
+    </nav>
+  </header>
+
+  <main>
+  <article id="en" lang="en" dir="ltr">
+    <h1>You’re in.</h1>
+    <p>We’ll email you when the test is ready.</p>
+    <footer class="foot"><a href="/privacy#en">Privacy notice</a></footer>
+  </article>
+
+  <article id="ar" lang="ar" dir="rtl">
+    <h1>التسجيل في التجربة تم.</h1>
+    <p>أول ما تجهز، هنبعت إيميل.</p>
+    <footer class="foot"><a href="/privacy#ar">إشعار الخصوصية</a></footer>
+  </article>
+  </main>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var asked = new URLSearchParams(location.search).get('lang');
+    var l = asked === 'ar' || asked === 'en' ? asked : /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
+    root.classList.add('js');
+    root.lang = l;
+    root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('article').forEach(function (a) { a.classList.toggle('on', a.id === l); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.lang === l); });
+    document.title = l === 'ar' ? 'التسجيل تم | Smarv' : 'You’re in | Smarv';
+  })();
+</script>
+</body>
+</html>
